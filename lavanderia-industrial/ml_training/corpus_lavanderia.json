@@ -1,0 +1,6 @@
+{
+  "regla_hospitalaria": "Todo lote proveniente del sector hospitalario o con textil quirúrgico/contaminación biológica se asigna obligatoriamente a Desinfección Térmica (75 °C) por normativa sanitaria, incluso si la suciedad aparente es ligera.",
+  "regla_lino": "El lino fino es una fibra natural sensible al encogimiento; por protección textil, nunca se somete a desengrasante alcalino intenso a 65 °C y se redirige al Ciclo Delicado (30 °C) salvo contaminación biológica.",
+  "ciclos": "Manejamos 4 ciclos industriales: Estándar Tibio (45 °C, $22/kg), Delicado Baja Temperatura (30 °C, $26/kg), Desengrasante Alcalino Intenso (65 °C, $29.50/kg) y Desinfección Térmica Hospitalaria (75 °C, $34/kg). El servicio express (<12 hrs) aplica un 20% adicional.",
+  "general": "Nuestro recomendador combina un modelo Random Forest entrenado con históricos de planta y reglas de negocio sanitarias y textiles para garantizar el ciclo seguro."
+}
