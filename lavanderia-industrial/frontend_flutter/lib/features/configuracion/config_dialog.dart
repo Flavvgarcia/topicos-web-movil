@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+
 import '../../core/api/api_client.dart';
 
 class ConfigUrlDialog extends StatefulWidget {
@@ -32,7 +33,10 @@ class _ConfigUrlDialogState extends State<ConfigUrlDialog> {
     return AlertDialog(
       title: const Text('Configurar URL del Servidor'),
       content: _cargando
-          ? const SizedBox(height: 60, child: Center(child: CircularProgressIndicator()))
+          ? const SizedBox(
+              height: 60,
+              child: Center(child: CircularProgressIndicator()),
+            )
           : Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -51,11 +55,13 @@ class _ConfigUrlDialogState extends State<ConfigUrlDialog> {
                   children: [
                     ActionChip(
                       label: const Text('Windows / Web'),
-                      onPressed: () => _controller.text = 'http://127.0.0.1:8000',
+                      onPressed: () =>
+                          _controller.text = 'http://127.0.0.1:8000',
                     ),
                     ActionChip(
                       label: const Text('Emulador Android'),
-                      onPressed: () => _controller.text = 'http://10.0.2.2:8000',
+                      onPressed: () =>
+                          _controller.text = 'http://10.0.2.2:8000',
                     ),
                   ],
                 ),

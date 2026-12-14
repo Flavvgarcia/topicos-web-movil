@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+
 import '../../core/api/api_client.dart';
 
 class SeguimientoScreen extends StatefulWidget {
@@ -49,7 +50,8 @@ class _SeguimientoScreenState extends State<SeguimientoScreen> {
         children: [
           Text(
             'Rastreo de Lote por Folio',
-            style: Theme.of(context).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.bold),
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 12),
           Row(
@@ -67,7 +69,9 @@ class _SeguimientoScreenState extends State<SeguimientoScreen> {
               const SizedBox(width: 10),
               FilledButton(
                 onPressed: _cargando ? null : _buscarFolio,
-                style: FilledButton.styleFrom(padding: const EdgeInsets.all(18)),
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.all(18),
+                ),
                 child: const Icon(Icons.search),
               ),
             ],
@@ -79,7 +83,10 @@ class _SeguimientoScreenState extends State<SeguimientoScreen> {
               color: Colors.red.shade50,
               child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: Text(_error!, style: TextStyle(color: Colors.red.shade900)),
+                child: Text(
+                  _error!,
+                  style: TextStyle(color: Colors.red.shade900),
+                ),
               ),
             ),
           if (_ordenEncontrada != null)
@@ -94,24 +101,36 @@ class _SeguimientoScreenState extends State<SeguimientoScreen> {
                       children: [
                         Text(
                           _ordenEncontrada!['folio'],
-                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                         Chip(
-                          label: Text(_ordenEncontrada!['estado_proceso'].toString().toUpperCase()),
+                          label: Text(
+                            _ordenEncontrada!['estado_proceso']
+                                .toString()
+                                .toUpperCase(),
+                          ),
                           backgroundColor: Colors.teal.shade100,
                         ),
                       ],
                     ),
                     const Divider(height: 24),
                     Text('Cliente: ${_ordenEncontrada!['cliente_nombre']}'),
-                    Text('Peso: ${_ordenEncontrada!['peso_kg']} kg (${_ordenEncontrada!['sector_cliente']})'),
+                    Text(
+                      'Peso: ${_ordenEncontrada!['peso_kg']} kg (${_ordenEncontrada!['sector_cliente']})',
+                    ),
                     Text('Programa final: ${_ordenEncontrada!['clase_final']}'),
                     Text('Total: \$${_ordenEncontrada!['total_cobrar']} MXN'),
                     if (_ordenEncontrada!['corregido_por_reglas'] == true) ...[
                       const SizedBox(height: 10),
                       Text(
                         'Nota sanitaria: ${_ordenEncontrada!['motivo_correccion']}',
-                        style: TextStyle(color: Colors.amber.shade900, fontWeight: FontWeight.w500),
+                        style: TextStyle(
+                          color: Colors.amber.shade900,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ],
                   ],

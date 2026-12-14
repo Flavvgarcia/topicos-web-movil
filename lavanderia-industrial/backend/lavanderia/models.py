@@ -1,4 +1,26 @@
-﻿from django.db import models
+from django.conf import settings
+from django.db import models
+
+
+class PerfilUsuario(models.Model):
+    ROLES = [
+        ("cliente", "Cliente / Empresa B2B"),
+        ("operador", "Operador de Planta"),
+        ("admin", "Administrador"),
+    ]
+
+    usuario = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="perfil",
+    )
+    rol = models.CharField(max_length=20, choices=ROLES, default="cliente")
+    empresa_nombre = models.CharField(max_length=120, blank=True, default="")
+    sector_default = models.CharField(max_length=40, default="hoteleria")
+    telefono = models.CharField(max_length=30, blank=True, default="")
+
+    def __str__(self):
+        return f"{self.usuario.email} ({self.rol})"
 
 
 class ProgramaLavado(models.Model):
@@ -16,13 +38,21 @@ class ProgramaLavado(models.Model):
 
 class OrdenLote(models.Model):
     ESTADOS = [
-        ("recepcion", "Recepción y Pesaje"),
+        ("recepcion", "Recepcion y Pesaje"),
         ("lavado", "En Lavado"),
         ("secado", "Secado y Planchado"),
         ("listo_entrega", "Listo para Entrega"),
+        ("entregado", "Entregado"),
     ]
 
     folio = models.CharField(max_length=25, unique=True)
+    cliente_usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="ordenes",
+    )
     cliente_nombre = models.CharField(max_length=120)
     peso_kg = models.FloatField()
     sector_cliente = models.CharField(max_length=40)
@@ -39,7 +69,22 @@ class OrdenLote(models.Model):
 
     total_cobrar = models.DecimalField(max_digits=10, decimal_places=2)
     estado_proceso = models.CharField(max_length=30, choices=ESTADOS, default="recepcion")
+    notas_planta = models.TextField(blank=True, default="")
     fecha_creacion = models.DateTimeField(auto_now_add=True)
+    actualizado_en = models.DateTimeField(auto_now=True)
 
     def __str__(self):
         return f"{self.folio} - {self.cliente_nombre}"
+
+
+class BitacoraAuditoria(models.Model):
+    actor = models.CharField(max_length=150, default="sistema")
+    accion = models.CharField(max_length=100)
+    detalle = models.TextField()
+    fecha = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-fecha"]
+
+    def __str__(self):
+        return f"[{self.fecha:%Y-%m-%d %H:%M}] {self.actor}: {self.accion}"

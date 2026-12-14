@@ -1,0 +1,14 @@
+.env
+.env.local
+key.properties
+credentials.json
+__pycache__/
+*.py[cod]
+*.sqlite3
+.dart_tool/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+auditar_proyecto_topicosmw.sh
+informe_auditoria.txt
+!*.joblib

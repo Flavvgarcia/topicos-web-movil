@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+
 import '../../core/api/api_client.dart';
 
 class CatalogoScreen extends StatefulWidget {
@@ -44,7 +45,8 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
   @override
   Widget build(BuildContext context) {
     final filtrados = _programas.where((p) {
-      final texto = '${p['nombre']} ${p['descripcion']} ${p['quimicos_base']}'.toLowerCase();
+      final texto = '${p['nombre']} ${p['descripcion']} ${p['quimicos_base']}'
+          .toLowerCase();
       return texto.contains(_filtro.toLowerCase());
     }).toList();
 
@@ -56,7 +58,9 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
             decoration: InputDecoration(
               hintText: 'Buscar programa, temperatura o químico...',
               prefixIcon: const Icon(Icons.search),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
             ),
             onChanged: (val) => setState(() => _filtro = val),
           ),
@@ -65,62 +69,65 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
           child: _cargando
               ? const Center(child: CircularProgressIndicator())
               : _error != null
-                  ? Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.wifi_off, size: 48, color: Colors.red),
-                            const SizedBox(height: 12),
-                            Text(_error!, textAlign: TextAlign.center),
-                            const SizedBox(height: 12),
-                            FilledButton.icon(
-                              onPressed: _cargarCatalogo,
-                              icon: const Icon(Icons.refresh),
-                              label: const Text('Reintentar'),
-                            ),
-                          ],
+              ? Center(
+                  child: Padding(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(Icons.wifi_off, size: 48, color: Colors.red),
+                        const SizedBox(height: 12),
+                        Text(_error!, textAlign: TextAlign.center),
+                        const SizedBox(height: 12),
+                        FilledButton.icon(
+                          onPressed: _cargarCatalogo,
+                          icon: const Icon(Icons.refresh),
+                          label: const Text('Reintentar'),
                         ),
-                      ),
-                    )
-                  : RefreshIndicator(
-                      onRefresh: _cargarCatalogo,
-                      child: ListView.builder(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        itemCount: filtrados.length,
-                        itemBuilder: (context, index) {
-                          final item = filtrados[index];
-                          return Card(
-                            margin: const EdgeInsets.only(bottom: 12),
-                            child: ListTile(
-                              contentPadding: const EdgeInsets.all(16),
-                              leading: CircleAvatar(
-                                backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-                                child: Text('${item['temperatura_c']}°'),
-                              ),
-                              title: Text(
-                                item['nombre'],
-                                style: const TextStyle(fontWeight: FontWeight.bold),
-                              ),
-                              subtitle: Padding(
-                                padding: const EdgeInsets.only(top: 6),
-                                child: Text(
-                                  '${item['duracion_min']} min  •  \$${item['tarifa_por_kg']} MXN/kg',
-                                ),
-                              ),
-                              trailing: const Icon(Icons.chevron_right),
-                              onTap: () => Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => ProgramaDetalleScreen(programa: item),
-                                ),
-                              ),
-                            ),
-                          );
-                        },
-                      ),
+                      ],
                     ),
+                  ),
+                )
+              : RefreshIndicator(
+                  onRefresh: _cargarCatalogo,
+                  child: ListView.builder(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
+                    itemCount: filtrados.length,
+                    itemBuilder: (context, index) {
+                      final item = filtrados[index];
+                      return Card(
+                        margin: const EdgeInsets.only(bottom: 12),
+                        child: ListTile(
+                          contentPadding: const EdgeInsets.all(16),
+                          leading: CircleAvatar(
+                            backgroundColor: Theme.of(context)
+                                .colorScheme
+                                .primaryContainer,
+                            child: Text('${item['temperatura_c']}°'),
+                          ),
+                          title: Text(
+                            item['nombre'],
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          subtitle: Padding(
+                            padding: const EdgeInsets.only(top: 6),
+                            child: Text(
+                              '${item['duracion_min']} min  •  \$${item['tarifa_por_kg']} MXN/kg',
+                            ),
+                          ),
+                          trailing: const Icon(Icons.chevron_right),
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  ProgramaDetalleScreen(programa: item),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
         ),
       ],
     );
@@ -143,17 +150,34 @@ class ProgramaDetalleScreen extends StatelessWidget {
           children: [
             Text(
               programa['nombre'],
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Chip(label: Text('Código: ${programa['codigo_clase']}')),
             const SizedBox(height: 16),
             Text(programa['descripcion'], style: const TextStyle(fontSize: 16)),
             const Divider(height: 32),
-            _filaDato(Icons.thermostat, 'Temperatura del ciclo', '${programa['temperatura_c']} °C'),
-            _filaDato(Icons.timer, 'Duración estimada', '${programa['duracion_min']} minutos'),
-            _filaDato(Icons.science, 'Fórmula química', programa['quimicos_base']),
-            _filaDato(Icons.attach_money, 'Tarifa base', '\$${programa['tarifa_por_kg']} MXN por kg'),
+            _filaDato(
+              Icons.thermostat,
+              'Temperatura del ciclo',
+              '${programa['temperatura_c']} °C',
+            ),
+            _filaDato(
+              Icons.timer,
+              'Duración estimada',
+              '${programa['duracion_min']} minutos',
+            ),
+            _filaDato(
+              Icons.science,
+              'Fórmula química',
+              programa['quimicos_base'],
+            ),
+            _filaDato(
+              Icons.attach_money,
+              'Tarifa base',
+              '\$${programa['tarifa_por_kg']} MXN por kg',
+            ),
           ],
         ),
       ),
@@ -172,8 +196,17 @@ class ProgramaDetalleScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(titulo, style: const TextStyle(fontSize: 12, color: Colors.grey)),
-                Text(valor, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+                Text(
+                  titulo,
+                  style: const TextStyle(fontSize: 12, color: Colors.grey),
+                ),
+                Text(
+                  valor,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ],
             ),
           ),

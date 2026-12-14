@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+
 import '../../core/api/api_client.dart';
 
 class MensajeChat {
@@ -34,8 +35,7 @@ class _AsistenteScreenState extends State<AsistenteScreen> {
   final List<MensajeChat> _mensajes = [
     MensajeChat(
       esUsuario: false,
-      texto:
-          '¡Hola! Soy tu asistente de Lavandería Industrial. Pregúntame por un folio, tarifas, reglas de lavado o pídeme cotizar un lote.',
+      texto: '¡Hola! Soy tu asistente de Lavandería Industrial. Pregúntame por un folio, tarifas, reglas de lavado o pídeme cotizar un lote.',
       intencion: 'saludo',
     ),
   ];
@@ -116,7 +116,10 @@ class _AsistenteScreenState extends State<AsistenteScreen> {
             separatorBuilder: (_, _) => const SizedBox(width: 8),
             itemBuilder: (context, idx) {
               return ActionChip(
-                label: Text(_sugerencias[idx], style: const TextStyle(fontSize: 12)),
+                label: Text(
+                  _sugerencias[idx],
+                  style: const TextStyle(fontSize: 12),
+                ),
                 onPressed: () => _enviarMensaje(_sugerencias[idx]),
               );
             },
@@ -131,7 +134,9 @@ class _AsistenteScreenState extends State<AsistenteScreen> {
             itemBuilder: (context, index) {
               final m = _mensajes[index];
               return Align(
-                alignment: m.esUsuario ? Alignment.centerRight : Alignment.centerLeft,
+                alignment: m.esUsuario
+                    ? Alignment.centerRight
+                    : Alignment.centerLeft,
                 child: Container(
                   constraints: const BoxConstraints(maxWidth: 460),
                   margin: const EdgeInsets.only(bottom: 12),
@@ -192,8 +197,11 @@ class _AsistenteScreenState extends State<AsistenteScreen> {
                 child: TextField(
                   controller: _msgCtrl,
                   decoration: InputDecoration(
-                    hintText: 'Escribe tu consulta (ej. estado de LAV-2026-0001)...',
-                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                    hintText:
+                        'Escribe tu consulta (ej. estado de LAV-2026-0001)...',
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
                   ),
                   onSubmitted: (_) => _enviarMensaje(),
                 ),
@@ -201,7 +209,9 @@ class _AsistenteScreenState extends State<AsistenteScreen> {
               const SizedBox(width: 8),
               FilledButton(
                 onPressed: _enviando ? null : () => _enviarMensaje(),
-                style: FilledButton.styleFrom(padding: const EdgeInsets.all(16)),
+                style: FilledButton.styleFrom(
+                  padding: const EdgeInsets.all(16),
+                ),
                 child: const Icon(Icons.send),
               ),
             ],
