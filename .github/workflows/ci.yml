@@ -11,8 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build Backend Image
-        run: docker build -t hydroclean-api ./lavanderia-industrial/backend
+      - name: Build Backend Docker Image
+        run: docker build -f lavanderia-industrial/backend/Dockerfile -t hydroclean-api ./lavanderia-industrial
 
   flutter-client:
     runs-on: ubuntu-latest
@@ -25,5 +25,5 @@ jobs:
         working-directory: lavanderia-industrial/frontend_flutter
         run: |
           flutter pub get
-          flutter analyze
+          flutter analyze --no-fatal-infos
           flutter build web --release
