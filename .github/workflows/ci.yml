@@ -1,0 +1,29 @@
+name: TopicosMW - HydroClean OS CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  backend-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Backend Image
+        run: docker build -t hydroclean-api ./lavanderia-industrial/backend
+
+  flutter-client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Analyze and Build Flutter Web
+        working-directory: lavanderia-industrial/frontend_flutter
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter build web --release
